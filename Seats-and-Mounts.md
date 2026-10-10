@@ -27,4 +27,12 @@ Using it:
 - The handle is **redstone-triggerable**: a signal mounts the linked player, great for scripted launches.
 - Handles can be locked ("This vehicle mount handle is locked.") to reserve a position.
 
+### Handles survive reloads and pastes
+
+The handle→seat links are ship-relative, and the handle heals itself:
+
+- **Quit + rejoin** no longer breaks the link ("That linked seat is unavailable" is fixed) — links rebase onto the ship's current runtime id, and a handle with a stale id re-captures the ship managing its own block.
+- **Schematic paste:** handles rebase onto the freshly pasted ships during the paste, so pasted vehicles keep working seats with no re-linking.
+- **Seat lookup is exact-block**, the same way Create's own seats resolve: a seat on a *neighboring* ship can sit within a block of yours in shipyard coordinates, and the old radius scan could then report "That seat is occupied" for your handle (or worse, mount the other ship's seat). The exact-block scan can never match a foreign ship's seat.
+
 Typical setup: one handle at the helm linked to the driver's Invisible Seat, one at each gun linked to the gunner seats, and the role names telling your crew where to go.

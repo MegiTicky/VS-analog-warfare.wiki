@@ -6,7 +6,7 @@ The **Mouse Aim Controller** lets you point a Create Big Cannons cannon with you
 
 - The block is an in-line kinetic block (like an encased chain drive) and must sit **next to a CBC cannon mount**. The wrench rotates its axis.
 - Wire a shaft into **either end** — that end is the power input and the **opposite end becomes the rotation output** (used by turret mode).
-- The input shaft speed sets how fast the gun can traverse: the output ceiling scales linearly with input RPM up to `turretAim.maxOutputRpm` (default 16 RPM). **256 RPM input = the full ceiling; a quarter of that input = a quarter of the ceiling.** An unpowered block does nothing.
+- The input shaft speed sets how fast the gun can traverse: the output ceiling scales linearly with input RPM up to `turretAim.maxOutputRpm` (default 16 RPM). **256 RPM input = the full ceiling; a quarter of that input = a quarter of the ceiling.** In cannon mode the chase rate is a quarter of the input RPM, capped at a quarter of that same ceiling. There is no minimum power gate — a slow crank gives fine aim, and zero input means the block simply does nothing.
 - The input shaft is *power as throttle, not direction*: you are not turning the gun with torque, you are telling the servo how fast it may move.
 
 ## Setting it up
@@ -22,6 +22,10 @@ The **Mouse Aim Controller** lets you point a Create Big Cannons cannon with you
 2. Press **X** (free look) or **Z** (third person). The mouse now drives an aim point.
 3. The controller servos the cannon toward your aim point, in **world space** — your target stays fixed even while the ship maneuvers. The view, the gun, and the servo all converge on the same point.
 4. Close the scope or release free look and the turret **ramps to a stop** instead of freezing or snapping back.
+
+While free-looking, the camera is tethered: it can stray only so far from the crosshair (`freeLookTetherDegrees`, default 15°, client config; 180+ disables it). Mouse input past the edge is absorbed, and hull rotation that carries the crosshair away drags the camera along — the turret is never left behind. The aim cross tints amber while the camera is pinned.
+
+**Pings while scoped:** with the scope open, Ping Wheel pings and Steve's Army ping-wheel orders land where the **reticle** points (the orbit camera's ray in third person), not where your hidden first-person head looks — see [[Integrations]].
 
 ## Turret mode
 
@@ -51,6 +55,15 @@ Real turrets are heavy: they take seconds to spin up, and every design lags diff
 Light turrets score above 100% (the gain cap protects them); heavy dragged ships score lower and get gentler gains. **Reset tuning** reverts the block to the global template.
 
 Known calibration messages: needs input power, no adjacent cannon mount, lost the cannon bore, turret did not move (check the bearing), turret moved too far, or a hint that response is much slower than ideal (dragged ships / misaligned bearing axis).
+
+## Working with the Gyro Stabilizer
+
+Link a [[Gyro-Stabilizer]] to the mount and mouse aim upgrades itself:
+
+- **Barrel pitch pins to your aim direction** every tick instead of chasing — no elevation lag while you sweep. CBC's elevation limits still clamp.
+- **Hull motion is compensated at full speed**: the ship's pitch/roll is subtracted from the aim correction before the input-scaled slew limit applies, so the bore stays on your aim point even on a violent deck.
+
+Without a stabilizer, neither applies — the plain servo rides the hull as far as its drive rate allows. That gap is what the gyro block is for: mouse aim alone is not a free stabilizer.
 
 ## Configuration (common, `turretAim` section)
 

@@ -9,7 +9,7 @@ The **Gyro Stabilizer** holds a cannon's elevation at a fixed angle **relative t
 3. Right-click the **cannon mount**: "Stabilizer linked. It will hold the cannon's world elevation when you stop rotating."
 4. Sneak-right-click the stabilizer with the screwdriver to unlink.
 
-The link is ship-relative and survives schematic paste and world reload, like all VSAW links.
+The link is ship-relative and survives schematic paste and world reload, like all VSAW links: when the vehicle is re-pasted with a VMod schematic, the link is rebased onto the freshly placed ships, and hull edits that shift the ship's bounding box no longer read as a broken link — the stabilizer re-captures the mount on its live frame instead.
 
 ## What it does
 
@@ -24,7 +24,13 @@ While you are scoped with the lock engaged, the stabilizer also **levels the hor
 
 ## Working with mouse aim
 
-The stabilizer and the [[Mouse-Aim-Controller]] are designed to run together: the controller turns the gun toward your cursor, and the instant you stop moving the mouse the stabilizer freezes the elevation in the world frame. On a pitching gun boat, that's the difference between aiming at the sea and aiming at the target.
+The stabilizer and the [[Mouse-Aim-Controller]] are designed to run together, and linking one **upgrades mouse aim**:
+
+- While you're aiming, the barrel's **pitch is hard-set to your aim direction** each tick instead of chased — the elevation pins to the crosshair with no chase lag (CBC's elevation limits still clamp).
+- **Hull motion is compensated at full speed**: the ship's pitch and roll are subtracted from the aim correction in full, ahead of the input-scaled slew limit, so the drive rate doesn't limit how well hull motion is cancelled.
+- The instant you stop moving the mouse, the stabilizer's hold takes over exactly as with any other input. On a pitching gun boat, that's the difference between aiming at the sea and aiming at the target.
+
+Without a stabilizer, mouse aim stays a plain servo: the bore rides the hull as far as its drive rate allows. Mouse aim alone is deliberately not a free stabilizer.
 
 ## Configuration (common, `stabilizer` section)
 

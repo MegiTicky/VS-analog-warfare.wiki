@@ -11,7 +11,7 @@ A scope must know which cannon it shows before it will let you in.
 3. Click **Link primary cannon**, then right-click the CBC **cannon mount** you want. The screwdriver carries the link ("Primary cannon linked.").
 4. Optionally click **Link new secondary** for each additional mount (multiple secondaries supported) and delete links from the same screen.
 
-Links are stored ship-relative, so they survive schematic pastes, world reloads, and the ship drifting through the world. A scope with no linked cannon tells you so when you try to use it.
+Links are stored ship-relative, so they survive schematic pastes, world reloads, and the ship drifting through the world — and they **heal themselves**: after a paste the scope re-scans the new ships (retrying until the pasted ships are ready) and re-verifies its links, re-finding the cannon automatically if a link can't be resolved; a hull edit that shifts the ship's bounding box no longer reads as a broken link either. A scope never unlinks its cannon on its own — only a manual unlink does. A scope with no linked cannon tells you so when you try to use it.
 
 ## Entering and leaving
 
@@ -37,8 +37,8 @@ The aim is **world-stabilized**: the camera frame is built from the cannon's act
 | Key | What it does |
 | --- | --- |
 | **C** | Toggle scope zoom. Mouse sensitivity is scaled down while zoomed (`scopeZoomSensitivityMultiplier`, default 0.65). |
-| **X** | Toggle scope **free look**. Your mouse now looks freely; the aim direction is where you look. This is also how you drive the [[Mouse-Aim-Controller]]. |
-| **Z** | Toggle between the normal scope view and a **third-person camera behind the gun** — useful with mouse aim and for watching the barrel. The camera lifts above the gun (`scopeThirdPersonCameraLift`, default 2 blocks) and never clips through your own ship. |
+| **X** | Toggle scope **free look**. Your mouse now looks freely; the aim direction is where you look. This is also how you drive the [[Mouse-Aim-Controller]]. Free look is tethered: the camera can stray only so far from the crosshair (`freeLookTetherDegrees`, default 15°) before it pins, and hull rotation drags it back along the edge. |
+| **Z** | Toggle between the normal scope view and a **third-person camera behind the gun** — useful with mouse aim and for watching the barrel. The camera lifts above the gun (`scopeThirdPersonCameraLift`, default 2 blocks) and never clips through your own ship. Holding **X** while in third person pauses the aim: the view keeps turning with the mouse, but the turret holds its last commanded aim until you release. |
 | **V** | Fire the **rangefinder** at the crosshair. Works against terrain and ships, out to `maxRangefinderDistance` (default 2000 blocks). |
 | **Shift** | Leave the scope. |
 
@@ -56,6 +56,8 @@ Pressing **R** on a targeted [[Seats-and-Mounts|Mount Handle]] mounts or dismoun
 | `disablePlayerBlockInteractionWhileScoped` | true | Deny block use/mining while scoped |
 | `scopeMountedRotationCompensation` | true | Compensate camera while mounted on rotating ships |
 | `scopeThirdPersonCameraLift` | 2.0 | Third-person camera height above the gun |
+| `freeLookTetherDegrees` | 15 | How far free look may stray from the crosshair before it pins (180+ disables the tether) |
+| `virtualizePlayerLookWhileScoped` | true | While scoped, your eye position/look vector report the scope's ray, so player-ray mods (pings, crosshair targeting) aim at the reticle. Disable if another mod misbehaves. |
 | `smoothScopeAim` / `scopeAimFilterAlpha` / `scopeAimFilterBeta` | true / 0.45 / 0.35 | Aim smoothing strength (raise alpha = snappier, more jitter) |
 
 `maxRangefinderDistance` (default 2000) lives in the common config.

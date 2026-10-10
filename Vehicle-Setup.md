@@ -47,7 +47,7 @@ While recording, these companion-mod actions are captured with no extra steps (s
 
 - **DriveByWire** backup-block relinks and **controller item configurations** — on replay the hubs are re-linked for the new placement and the linked controller is handed to the player.
 - **Trackwork** suspension stiffness set with the Trackwork Toolkit.
-- **Create Ender Transmission** transmitters configured through their GUI — on paste each copy gets an isolated network identity.
+- **Create Ender Transmission** transmitters configured through their GUI — each pasted copy gets an isolated network identity, applied when the setup is run after the paste.
 - **CBCTB ballistic goggles** — a fresh goggle is minted, pre-linked to the recorded cannon mount, and handed to the placer.
 - **Steve's Army** vehicle crew — on replay the crew spawns at the recorded seats, seated and owned by the player who ran the setup (re-runs don't spawn duplicates).
 
